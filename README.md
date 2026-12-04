@@ -1,33 +1,25 @@
 # Product Studio
 
-A static, mobile-friendly product photography interface for GitHub Pages.
+Static product-photography website for GitHub Pages.
 
-## Publish with GitHub Pages
+## Publish
 
-1. Open the repository Settings.
-2. Open **Pages** in the sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then Save.
-5. Wait for the deployment to finish. The site URL will be:
-   https://focusforglobal-code.github.io/product-ai-studio/
+GitHub Pages should use branch `main` and folder `/(root)`.
 
-## AI generation
+## AI connection
 
-The UI uses the Pollinations image-edit endpoint:
-`POST https://gen.pollinations.ai/v1/images/edits`
+The website uses the official Pollinations Connect web component. Visitors connect their own Pollinations account through the provider's authorization screen; the website does not ask them to paste an API key. The component requests a one-day authorization with a suggested $1 spending cap. The visitor must review the consent screen and may change or reject the requested budget.
 
-A visitor must supply their own Pollinations API key in **Настройки AI**. The key is held only in the current browser tab and is not stored in this repository. Do not put secret keys into HTML, JavaScript, GitHub Pages, or commit history.
+The temporary authorized credential is held in page memory and is not saved in localStorage or committed to this repository. Image editing calls `POST https://gen.pollinations.ai/v1/images/edits`.
 
-API use may require balance and can incur charges. Free, unlimited image generation is not guaranteed. Check the provider's current model catalogue, pricing, and limits before using it.
+AI usage may cost money and is not guaranteed to be free. Do not authorize spending without permission from a parent or guardian. Check the provider's current prices, model availability, and terms before use.
 
-## Current features
+## Features
 
 - Upload JPG, PNG, or WEBP (up to 12 MB)
-- Four creative styles and an optional prompt
-- Image-edit request using the uploaded photo as a reference
+- Four product-photo styles and an optional prompt
+- AI image editing based on the uploaded product photo
 - Result preview and download
 - Responsive layout for phones and desktop
 
-## Important
-
-AI editing can change small product details, labels, or logos. Review the output against the original before publishing a product listing.
+AI may alter small product details, labels, or logos. Review every result before publishing.
