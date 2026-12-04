@@ -28,7 +28,7 @@
 </div>
 <label class="fieldlabel" for="extraPrompt">Дополнительные пожелания <span style="color:var(--muted);font-weight:400">(необязательно)</span></label>
 <textarea class="textarea" id="extraPrompt" placeholder="Например: тёплая кухня, мраморная поверхность, мягкий солнечный свет..."></textarea>
-<button class="btn primary generate" id="generateBtn" disabled>Создать рекламное фото <span aria-hidden="true">→</span></button>
+<button class="btn primary generate" id="generateBtn">Создать рекламное фото <span aria-hidden="true">→</span></button>
 <div class="status" id="status" aria-live="polite">Сначала загрузи фотографию товара.</div>
 </div>
 <div class="panel">
@@ -53,7 +53,7 @@ $('chooseBtn').onclick=()=>fileInput.click();drop.onclick=e=>{if(e.target===drop
 $('styles').addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(!b)return;document.querySelectorAll('.style').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedStyle=b.dataset.style});
 const polliConnect=document.querySelector('polli-connect');
 if(polliConnect){polliConnect.addEventListener('change',()=>{apiKey=polliConnect.apiKey||null;if(file)$('generateBtn').disabled=false;setStatus(apiKey?'AI подключён. Можно создавать рекламные фотографии.':'AI отключён.');});}
-$('generateBtn').onclick=async()=>{if(!file)return;const liveKey=(polliConnect&&polliConnect.apiKey)||apiKey;if(!liveKey){setStatus('Сначала нажми кнопку подключения Pollinations вверху страницы и подтверди разрешение. После подключения снова нажми «Создать».');return}
+$('generateBtn').onclick=async()=>{if(!file){setStatus('Сначала загрузи фотографию товара.');return}const liveKey=(polliConnect&&polliConnect.apiKey)||apiKey;if(!liveKey){setStatus('Сначала нажми кнопку подключения Pollinations вверху страницы и подтверди разрешение. После подключения снова нажми «Создать».');return}
 const btn=$('generateBtn');btn.disabled=true;btn.textContent='Создаём фотографию…';setStatus('Отправляем изображение в AI. Это может занять некоторое время.');
 const prompt='Edit the supplied product photo into a premium commercial product advertisement. Preserve the exact identity, shape, proportions, color, material, controls, labels and all recognizable details of the original product. Do not invent extra parts or alter branding. Replace only the environment and lighting. Style: '+selectedStyle+'. Create a beautiful, realistic professional product photography scene, refined composition, premium studio lighting, crisp focus on the product, tasteful background, no added text, no watermark. '+$('extraPrompt').value;
 try{const data=new FormData();data.append('model',imageModel);data.append('prompt',prompt);data.append('image',file,file.name);data.append('response_format','b64_json');
@@ -63,6 +63,6 @@ const json=await response.json();const item=json.data?.[0];if(item?.b64_json){re
 $('result').innerHTML='';const img=document.createElement('img');img.src=resultUrl;img.alt='Сгенерированное рекламное фото';$('result').appendChild(img);$('downloadBtn').disabled=false;setStatus('Готово. Проверь детали товара перед публикацией.');
 }catch(err){setStatus('Не удалось создать фото: '+err.message+' Проверь подключение аккаунта, доступный бюджет и поддержку редактирования моделью.')}finally{btn.disabled=false;btn.innerHTML='Создать рекламное фото <span aria-hidden="true">→</span>'}};
 $('downloadBtn').onclick=()=>{if(!resultUrl)return;const a=document.createElement('a');a.href=resultUrl;a.download='product-studio-result.png';document.body.appendChild(a);a.click();a.remove()};
-$('resetBtn').onclick=()=>{file=null;if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=null;resultUrl=null;fileInput.value='';$('sourcePreview').hidden=true;$('sourcePreview').src='';$('dropContent').hidden=false;$('result').innerHTML='<div class="empty"><div class="spark">✦</div><strong>Здесь появится твой результат</strong><span>AI создаст новую рекламную композицию</span></div>';$('generateBtn').disabled=true;$('downloadBtn').disabled=true;setStatus('Сначала загрузи фотографию товара.')};
+$('resetBtn').onclick=()=>{file=null;if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=null;resultUrl=null;fileInput.value='';$('sourcePreview').hidden=true;$('sourcePreview').src='';$('dropContent').hidden=false;$('result').innerHTML='<div class="empty"><div class="spark">✦</div><strong>Здесь появится твой результат</strong><span>AI создаст новую рекламную композицию</span></div>';$('generateBtn').disabled=false;$('downloadBtn').disabled=true;setStatus('Сначала загрузи фотографию товара.')};
 </script>
 </body></html>
